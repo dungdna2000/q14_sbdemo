@@ -15,4 +15,8 @@ public class CoffeeService {
     public List<Drink> getAllDrinks() {
         return drinkRepository.findAll();
     } 
+
+    public void addDrink(Drink drink) {
+        drinkRepository.save(drink);
+    }
 }
