@@ -2,7 +2,9 @@ package uit.csbu112.sbdemo;
 
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -18,9 +20,20 @@ public class CoffeeController {
 
     private CoffeeService coffeeService;
 
+    private static Map<String,String> users = Map.of("teo","4321","ti","1234");
+
     public CoffeeController(CoffeeService coffeeService) {
         this.coffeeService = coffeeService;
     }
+
+    @PostMapping("login")
+    public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request) {
+        if (users.get(request.username).equals(request.password)) {
+            // encrypt ... 
+        }
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(null);
+    }
+    
 
     @GetMapping("drinks")
     public ResponseEntity<List<Drink>> getDrinks(
