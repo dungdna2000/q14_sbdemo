@@ -20,16 +20,26 @@ public class CoffeeController {
 
     private CoffeeService coffeeService;
 
-    private static Map<String,String> users = Map.of("teo","4321","ti","1234");
+    private static Map<String,String> users = Map.of(
+        "teo","4321",
+        "ti","1234"
+    );
 
     public CoffeeController(CoffeeService coffeeService) {
         this.coffeeService = coffeeService;
     }
 
+    private String MY_SECRET = "SUPERSECRET";
+
     @PostMapping("login")
     public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request) {
         if (users.get(request.username).equals(request.password)) {
-            // encrypt ... 
+            try {
+                String tokenSt = CipherHelper.encrypt(request.username, MY_SECRET);
+                return ResponseEntity.ok(new LoginResponse(tokenSt));
+            } catch (Exception e) {
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
+            }
         }
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(null);
     }
@@ -47,10 +57,15 @@ public class CoffeeController {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(null);
     }
 
-    @PostMapping("drinks/add")
-    public String addDrink(@RequestBody String entity) {
-        coffeeService.addDrink(new Drink(6,"Salt coffee",30000));
-        return "Ok";
+    @PostMapping("odrders/add")
+    public String addOrder(@RequestBody String entity) {
+        return "Order added";
     }
+
     
+    @PostMapping("odrders/update")
+    public String updateOrder(@RequestBody String entity) {
+        return "Order updated";
+    }
+
 }
